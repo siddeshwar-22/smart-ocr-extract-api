@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: smart-ocr-extract-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - LLM_ENDPOINT=${LLM_ENDPOINT:-http://host.docker.internal:11434/api/chat}
+      - LLM_MODEL=${LLM_MODEL:-llama3-70b}
+      - NODE_ENV=production
+    volumes:
+      - ./:/usr/src/app:ro
+    restart: unless-stopped
